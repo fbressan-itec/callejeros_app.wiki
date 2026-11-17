@@ -10,8 +10,8 @@ Esta Wiki cuenta **cómo construimos la app**: cómo nos organizamos, qué decid
 
 | Página | Qué cuenta |
 | :--- | :--- |
-| [[Cómo trabajamos|Cómo-trabajamos]] | Ramas, Pull Requests, revisiones, controles automáticos y uso de IAs. |
-| [[Cronología del proyecto|Cronología-del-proyecto]] | Qué se hizo en cada hito, con capturas del antes y el después. |
+| [Cómo trabajamos](Cómo-trabajamos) | Ramas, Pull Requests, revisiones, controles automáticos y uso de IAs. |
+| [Cronología del proyecto](Cronología-del-proyecto) | Qué se hizo en cada hito, con capturas del antes y el después. |
 
 ## Equipo
 
