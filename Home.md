@@ -1,22 +1,44 @@
-# Callejeros Río Cuarto · Wiki del proyecto
+# Callejeros Río Cuarto
 
-Plataforma web comunitaria de **adopción responsable** y **alertas de animales en la calle** para Río Cuarto (Córdoba). Proyecto integrador de la Práctica Profesionalizante II (ITEC, 2026).
-
-Esta Wiki cuenta **cómo construimos la app**: cómo nos organizamos, qué decidimos y cómo fue cambiando, con capturas de cada etapa. El código y la documentación técnica están en el [repositorio](https://github.com/fbressan-itec/callejeros_app).
-
-> 🚧 **Página de ejemplo.** La Wiki completa se arma al terminar el proyecto.
-
-## Cómo leerla
-
-| Página | Qué cuenta |
-| :--- | :--- |
-| [Cómo trabajamos](Cómo-trabajamos) | Ramas, Pull Requests, revisiones, controles automáticos y uso de IAs. |
-| [Cronología del proyecto](Cronología-del-proyecto) | Qué se hizo en cada hito, con capturas del antes y el después. |
+Plataforma web comunitaria de **adopción responsable** y **alertas de animales en la calle** para Río Cuarto (Córdoba, Argentina). Proyecto integrador de la **Práctica Profesionalizante II**: Tecnicatura Superior en Desarrollo de Software, ITEC, 2026.
 
 ## Equipo
 
-| Integrante | GitHub |
+| Integrante | Rol | GitHub |
+| :--- | :--- | :--- |
+| Franco Nicolás Bressan Nadal | Product Owner & Tech Lead · Desarrollador full stack | [@fbressan-itec](https://github.com/fbressan-itec) |
+| Ulises Cabrera | Desarrollador full stack · Tester | [@Ulicrack](https://github.com/Ulicrack) |
+| Leandro Odetto | Desarrollador full stack · Tester | [@leandroitec](https://github.com/leandroitec) |
+
+## Qué es
+
+Hoy la información sobre animales en adopción o perdidos en Río Cuarto está repartida entre las webs de cada refugio, grupos de redes sociales y publicaciones sueltas. **Callejeros la reúne en un solo lugar**: es una plataforma comunitaria, no la web de un refugio, donde refugios, particulares y vecinos trabajan juntos.
+
+## Cómo empezó
+
+Todo empezó en el [**maquetado de Callejeros**](https://github.com/fbressan-itec/callejeros_web), el Proyecto Final de la materia **Interfaz de Usuario** (ITEC 2026): un prototipo navegable, hecho con HTML, Tailwind CSS y JavaScript, que muestra todas las pantallas y recorridos de la plataforma, pero simulados en el navegador, sin servidor. Ahí nacieron el diseño, las reglas y los dos aportes propios. Este proyecto toma ese maquetado como punto de partida y lo convierte en una aplicación real, con back, base de datos y front.
+
+## Qué ofrece
+
+| Módulo | Qué se puede hacer |
 | :--- | :--- |
-| Franco Nicolás Bressan Nadal | [@fbressan-itec](https://github.com/fbressan-itec) |
-| Ulises Cabrera | [@Ulicrack](https://github.com/Ulicrack) |
-| Leandro Odetto | [@leandroitec](https://github.com/leandroitec) |
+| 🐾 **Adopción responsable** | Catálogo con filtros, ficha de cada mascota con sus insignias, cuestionario de adopción y publicación de mascotas (revisada por Staff). |
+| 🚨 **Alerta Callejeros** | Avisar de un animal perdido, avistado o en emergencia, con mapa y comentarios de los vecinos para hacer el seguimiento. |
+| 🤝 **Colaborar** | Donaciones, apadrinamiento de un rescatado y tienda solidaria (no vende: conecta). |
+| 📰 **Noticias y eventos** | Ferias de adopción, castraciones y colectas, con comentarios. |
+| 🔔 **Notificaciones** | Avisos dentro de la app cuando se aprueba una publicación o se responde una solicitud. |
+| 👤 **Cuenta** | Registro, ingreso, recuperar la contraseña y Mi Cuenta, con 4 roles: Miembro, Refugio verificado, Staff y Admin. |
+
+**Dos aportes propios del proyecto:** el **sistema de insignias**, que resume a cada animal con íconos calculados a partir de sus datos, y **Alerta Callejeros**, el seguimiento comunitario de los animales que todavía están en la calle.
+
+## Cómo leer esta Wiki
+
+| Página | Qué cuenta |
+| :--- | :--- |
+| [Versiones](Versiones) | Los hitos del proyecto y qué trae cada uno. |
+| [Cómo trabajamos](Cómo-trabajamos) | El método de trabajo y un resumen de cada tarjeta, con capturas del avance. |
+| [Bitácora de progreso](Bitácora-de-progreso) | La historia detallada: qué hicimos, qué decidimos y qué problemas resolvimos. |
+| [Arquitectura](Arquitectura) | Las tecnologías que usamos y para qué. |
+| [Cierre](Cierre) | Qué queda a futuro, agradecimientos y condiciones de uso. |
+
+El código, la instalación y la documentación de la API están en el [repositorio](https://github.com/fbressan-itec/callejeros_app).
