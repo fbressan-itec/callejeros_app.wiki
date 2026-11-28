@@ -237,8 +237,6 @@ Un único panel para Staff y Admin, con pestañas: solicitudes de adopción (apr
 
 Fotos libres de derechos en lugar de rectángulos de color, para comparar las pantallas con el maquetado y mostrar la app.
 
-![Catálogo en escritorio con las fotos reales de los datos de prueba](imagenes/DB-02_ESCRITORIO_01.jpg)
-
 ### BK-15 · Administración de usuarios
 **A cargo:** Leandro · 27/11 · 3 sub-tarjetas · adelanto de v0.4
 
