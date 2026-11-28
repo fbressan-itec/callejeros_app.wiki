@@ -29,10 +29,41 @@
 
 Repositorio, ramas protegidas, tablero con sus etiquetas e hitos, plantillas de tarjeta y de PR, y el primer control automático (mensajes de commit).
 
+![El tablero Kanban con sus columnas: Backlog, Para hacer, En curso y En revisión](imagenes/REPO_TABLERO_01.jpg)
+
 ### DB-01 · Modelo de datos
 **A cargo:** Franco · 16/11 al 17/11 · 3 sub-tarjetas
 
 Las 18 tablas de la base diseñadas antes de programar, con diagramas en el README. Fue la primera vez que trabajamos con dos PR abiertos a la vez y resolvimos un conflicto entre ellos.
+
+```mermaid
+erDiagram
+    Role ||--o{ User : ""
+    User ||--|| UserPreferences : ""
+    User ||--o{ UserStatusLog : ""
+    User ||--o{ UserRoleLog : ""
+    Role ||--o{ UserRoleLog : ""
+    User ||--o{ Pet : ""
+    Pet ||--|| PetHealth : ""
+    Pet ||--o{ PetPhoto : ""
+    Pet ||--o{ PetStatusLog : ""
+    User ||--o{ Favorite : ""
+    Pet ||--o{ Favorite : ""
+    User ||--o{ AdoptionRequest : ""
+    Pet ||--o{ AdoptionRequest : ""
+    User ||--o{ Sponsorship : ""
+    Pet |o--o{ Sponsorship : ""
+    User ||--o{ Product : ""
+    Product ||--o{ ProductStatusLog : ""
+    User ||--o{ Alert : ""
+    User ||--o{ News : ""
+    User ||--o{ Comment : ""
+    Alert |o--o{ Comment : ""
+    News |o--o{ Comment : ""
+    User ||--o{ Notification : ""
+```
+
+*La vista general de las 18 tablas y sus relaciones. El detalle de cada módulo está en [Base de datos](Base-de-datos).*
 
 ### BK-01 · Proyecto base del back
 **A cargo:** Franco · 17/11 · 3 sub-tarjetas
@@ -93,6 +124,8 @@ Sesión con JWT, pantallas protegidas que vuelven a la página de origen despué
 **A cargo:** Ulises · 19/11
 
 Las tablas de mascotas, su salud, fotos e historial de estados, con datos de prueba. El resto de la épica llega en v0.2.
+
+![Diagrama de las tablas de mascotas y de cuentas](imagenes/BK-03_DB_02.png)
 
 ---
 
@@ -157,6 +190,10 @@ La portada del maquetado con su carrusel institucional y secciones fijas, más l
 
 La página `/adopciones`: tarjetas de cada mascota, pestañas por especie, paginación, filtros avanzados con buscador y adoptadas, y favoritos desde la tarjeta. Sin sesión, el corazón y "+ Publicar" piden ingresar.
 
+| Catálogo | Filtros avanzados | Modo oscuro |
+| :---: | :---: | :---: |
+| ![Catálogo de adopción en el celular](imagenes/FR-06_CELULAR_01.jpg) | ![Modal de filtros avanzados](imagenes/FR-06_CELULAROSCURO_02.jpg) | ![Catálogo en modo oscuro](imagenes/FR-06_CELULAROSCURO_01.jpg) |
+
 ### FR-07 · Ficha de mascota
 **A cargo:** Leandro · 23/11 · 2 sub-tarjetas
 
@@ -173,6 +210,10 @@ Carrusel de fotos, insignias calculadas con su explicación, padrinos, desplegab
 
 El formulario para publicar una mascota con fotos y su confirmación "en revisión", "Mis publicaciones" con sus estados (marcar adoptada y dar de baja) y la edición de la publicación y de su carrusel de fotos. "Mis publicaciones" no estaba en el maquetado: se diseñó con su mismo sistema de diseño.
 
+| Publicar | Mis publicaciones |
+| :---: | :---: |
+| ![Formulario para publicar una mascota](imagenes/FR-08_CELULAR_01.jpg) | ![Mis publicaciones con sus estados](imagenes/FR-08_CELULAR_02.jpg) |
+
 ### FR-09 · Cuestionario de adopción y respuesta
 **A cargo:** Franco · 24/11 · 3 sub-tarjetas
 
@@ -187,9 +228,32 @@ Un cuestionario de adopción más completo que el del maquetado, armado a partir
 
 Un único panel para Staff y Admin, con pestañas: solicitudes de adopción (aprobar o desaprobar con motivo) y publicaciones en revisión (aprobar, rechazar y validar el caso urgente).
 
-### Adelantos y correcciones
+| Solicitudes de adopción | Publicaciones en revisión |
+| :---: | :---: |
+| ![Panel de Staff con una solicitud pendiente](imagenes/FR-10_CELULAR_01.jpg) | ![Panel de Staff con una publicación que pidió caso urgente](imagenes/FR-10_CELULAR_02.jpg) |
 
-- **DB-02a · Fotos reales en los datos de prueba** (Franco · 26/11): fotos libres de derechos en lugar de rectángulos de color, para comparar las pantallas con el maquetado.
-- **BK-15 · Administración de usuarios** (Leandro · 27/11 · 3 sub-tarjetas): roles y baja lógica de cuentas desde el panel de Django y desde una API solo para Admin, con historial; el contenido de una cuenta desactivada deja de mostrarse sin borrar nada.
-- **CR-04 · Publicación en línea** (Franco · 27/11 · 3 sub-tarjetas): el back en Render con PostgreSQL, las fotos en Cloudinary y el front en Vercel. La app quedó en <https://callejeros-app.vercel.app>.
-- **BF-01 · Correcciones** (Franco): las fotos visibles en desarrollo, un test que fallaba solo en máquinas lentas, que una edición sin cambios no mande la mascota a revisión, y el texto de la casilla de seguimiento.
+### DB-02a · Fotos reales en los datos de prueba
+**A cargo:** Franco · 26/11 · adelanto de v0.3
+
+Fotos libres de derechos en lugar de rectángulos de color, para comparar las pantallas con el maquetado y mostrar la app.
+
+![Catálogo en escritorio con las fotos reales de los datos de prueba](imagenes/DB-02_ESCRITORIO_01.jpg)
+
+### BK-15 · Administración de usuarios
+**A cargo:** Leandro · 27/11 · 3 sub-tarjetas · adelanto de v0.4
+
+Roles y baja lógica de cuentas desde el panel de Django y desde una API solo para Admin, con historial. El contenido de una cuenta desactivada deja de mostrarse sin borrar nada.
+
+![Usuarios en el panel de Django, con filtros por rol y estado](imagenes/BK-15_ADMIN_01.jpg)
+
+### CR-04 · Publicación en línea
+**A cargo:** Franco · 27/11 · 3 sub-tarjetas · adelanto de v1.0
+
+El back en Render con PostgreSQL, las fotos en Cloudinary y el front en Vercel. La app quedó en <https://callejeros-app.vercel.app>.
+
+![La app publicada: catálogo en escritorio, modo oscuro](imagenes/CR-04_ESCRITORIOOSCURO_01.jpg)
+
+### BF-01 · Correcciones
+**A cargo:** Franco · 23/11 al 26/11
+
+Las fotos visibles en desarrollo, un test que fallaba solo en máquinas lentas, que una edición sin cambios no mande la mascota a revisión, y el texto de la casilla de seguimiento.
