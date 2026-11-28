@@ -1,6 +1,6 @@
 # Bitácora de progreso
 
-La historia del proyecto, hito por hito: qué hicimos, qué decidimos y qué problemas resolvimos. Sale de las bitácoras que cada integrante escribe al terminar cada sesión de trabajo ([`docs/bitacora/`](https://github.com/fbressan-itec/callejeros_app/tree/develop/docs/bitacora)). Para ver el avance con capturas, ver [Cómo trabajamos](Cómo-trabajamos).
+La historia del proyecto, hito por hito: qué hicimos, qué decidimos y qué problemas resolvimos. Sale de los registros que cada integrante escribe al terminar cada sesión de trabajo. Para ver el avance con capturas, ver [Cómo trabajamos](Cómo-trabajamos).
 
 ---
 
@@ -162,3 +162,168 @@ Lo que en el maquetado era simulado (datos fijos, sesión guardada en el navegad
 
 - Sumamos al README las cuentas de prueba y la sección de versiones.
 - Pasamos `develop` a `main`, publicamos la [Release v0.1](https://github.com/fbressan-itec/callejeros_app/releases/tag/v0.1) y cerramos el hito.
+
+---
+
+## v0.2 · Adopción
+
+**Del 20/11 al 27/11/2026** · 11 épicas, 26 sub-tarjetas y 40 Pull Requests · [Release v0.2](https://github.com/fbressan-itec/callejeros_app/releases/tag/v0.2)
+
+### BK-03 · Mascotas y fotos
+**A cargo:** Ulises · 20/11 · sub-tarjetas #86 y #87 · PR #98 y #99
+
+- **Publicar, editar, adoptar y dar de baja** mascotas, con un validador de fotos reutilizable que revisa el formato real del archivo (JPG, PNG o WEBP) y el tamaño (hasta 5 MB).
+- **Catálogo público** con filtros (especie, sexo, edad, sociabilidad, convivencia, castración, urgentes, adoptadas) y búsqueda por nombre, de a 12 por página, y la ficha de cada mascota.
+- 53 tests nuevos del back.
+
+**Decisiones:**
+- Si quien publicó edita una mascota ya publicada, vuelve a revisión y queda en el historial.
+- La ficha pública no muestra el teléfono de contacto ni los datos internos de la urgencia; solo los ven quien publicó, Staff y Admin.
+- Una mascota en revisión o rechazada responde "no encontrada" a terceros, para no revelar que existe.
+- Los cortes de edad (cachorro, adulto, senior) se calculan en un solo lugar y los usan el filtro y la ficha.
+
+**Problemas:** al publicar con fotos (formulario `multipart`), los datos de salud anidados se perdían y los sí/no sin marcar llegaban como "no". Se resolvió leyendo la salud como JSON y exigiendo que esos campos vengan informados.
+
+### BK-04 · Insignias calculadas
+**A cargo:** Leandro · 20/11 al 22/11 · sub-tarjetas #100 y #101 · PR #102 y #109
+
+- El servicio que calcula las insignias de cada mascota y su edad legible ("8 Años", "Menos de 1 Mes"), con 38 casos de prueba: cada insignia, su orden, sus variantes y los bordes de edad (incluido el 29 de febrero).
+- Las insignias se exponen en todas las respuestas de mascotas, en el mismo orden, tono e ícono del maquetado.
+
+**Decisiones:** cada insignia viaja como datos (`key`, `tone`, `icon`, `text`), sin HTML, y nunca se aceptan desde el cliente: solo las calcula el back.
+
+**Problemas:** en la revisión apareció que una mascota de 7 años y meses decía "Senior (más de 7 años): 7 años". Se unificó el corte de senior en 8 años cumplidos, en la insignia y en el filtro.
+
+### BK-05 · Favoritos
+**A cargo:** Ulises · 23/11 · sub-tarjetas #115 y #116 · PR #117 y #120
+
+- El modelo de favoritos con su migración, admin y datos de prueba.
+- Marcar y quitar favoritos, la lista propia, el filtro en el catálogo y el campo "es favorito" en cada mascota.
+
+**Decisiones:**
+- Quitar un favorito es una baja lógica; volver a marcarlo reactiva el mismo registro, sin duplicar filas.
+- Marcar y quitar son dos endpoints que se pueden repetir sin efectos raros (por ejemplo, ante un doble clic).
+- "Es favorito" se calcula en la misma consulta del catálogo, sin una consulta extra por mascota.
+
+**Problemas:** en la revisión apareció que el filtro "no favoritos" podía ocultar mascotas marcadas por otros usuarios; se corrigió y se sumó el test.
+
+### BK-06 · Revisión de publicaciones por Staff
+**A cargo:** Franco · 22/11 · sub-tarjetas #103, #104 y #105 · PR #106, #107 y #108
+
+- **Aprobar y rechazar** publicaciones, con el motivo y quién lo hizo en el historial.
+- **Validar el caso urgente** que pide quien publica (o quitarle la validación si deja de estar en riesgo).
+- **La cola de revisión** del panel: primero las urgentes y, dentro de cada grupo, la más vieja primero.
+
+**Decisiones:** el flujo de revisión se escribió una sola vez, reutilizable: las mascotas lo usan ahora y los productos de la tienda lo van a usar después. Tiene ganchos para enchufar las notificaciones.
+
+**Problemas:** si dos personas de Staff revisaban la misma mascota a la vez, la segunda podía pisar a la primera. Ahora la fila queda bloqueada mientras se revisa y la segunda recibe un aviso.
+
+### BK-07 · Solicitudes de adopción
+**A cargo:** Leandro · 22/11 al 23/11 · sub-tarjetas #110 y #111 · PR #112, #113 y #114
+
+- Una app nueva para las solicitudes: postularse a adoptar, consultar mis solicitudes y el detalle de cada una.
+- La revisión desde Staff: la cola de pendientes, aprobar y desaprobar con motivo.
+- Al aprobar, se valida que la mascota siga disponible.
+
+**Decisiones:**
+- El contacto de quien publicó solo se comparte cuando la solicitud está aprobada; nunca la dirección de la cuenta.
+- Se pueden aprobar varias solicitudes para la misma mascota: aprobar habilita a conocerla, no la entrega.
+
+### FR-05 · Inicio
+**A cargo:** Franco · 23/11 · sub-tarjetas #123 y #124 · PR #125 y #126
+
+- La portada del maquetado: carrusel institucional, secciones fijas y "Sobre nosotros".
+- Las últimas 3 mascotas publicadas y el contador de mascotas en adopción, traídos de la API, con su pantalla de carga, error y estado vacío.
+
+**Decisiones:** el "carrusel de mascotas" de la tarjeta era un error: el carrusel del inicio es el institucional y las mascotas van en su propia sección. Se corrigió la tarjeta.
+
+**Problemas:** Tailwind 4 aplica el alto de línea distinto que Tailwind 3 cuando hay tamaños por pantalla, y el título del carrusel quedaba más alto en escritorio. Se igualó con clases explícitas.
+
+### FR-06 · Catálogo de adopción
+**A cargo:** Ulises · 23/11 al 26/11 · sub-tarjetas #129, #130 y #131 · PR #139, #161 y #167
+
+- La página `/adopciones` con las tarjetas de cada mascota, pestañas por especie y paginación.
+- El modal de filtros avanzados del maquetado, con buscador, adoptadas, favoritos y el contador de filtros activos.
+- Favoritos desde la tarjeta: se marcan al instante y, si falla, vuelven atrás con un aviso. Sin sesión, el corazón y "+ Publicar" abren "Iniciá sesión para continuar".
+
+**Decisiones:**
+- Los filtros se aplican recién al tocar "Ver resultados", como en el maquetado, para no consultar la API en cada cambio.
+- En el celular, "Filtros" y "+" bajan juntos a una segunda fila para no cortarse contra el borde.
+
+**Problemas:**
+- El modal de filtros no dejaba hacer scroll en pantallas chicas; se cambió la estructura del formulario y se volvió a comparar en los cuatro escenarios (celular y escritorio, claro y oscuro).
+- Al volver de iniciar sesión, el aviso de "Iniciá sesión" quedaba abierto sobre el catálogo; ahora se cierra solo cuando hay sesión.
+
+### FR-07 · Ficha de mascota
+**A cargo:** Leandro · 23/11 · sub-tarjetas #118 y #119 · PR #121 y #128
+
+- La ruta `/mascotas/[id]` con la barra superior, el carrusel de fotos y sus estados de carga y error.
+- Las insignias con su explicación al tocarlas, los padrinos, los desplegables de descripción, salud y notas, las acciones y el estado "adoptada".
+
+**Decisiones:** la renovación de la sesión se centralizó en una sola función, que usan tanto las pantallas privadas como las públicas que muestran más datos con sesión.
+
+**Problemas:** Next 16 no deja leer la ruta actual fuera de un `Suspense` al armar páginas dinámicas; se envolvieron la barra superior y el botón de alerta.
+
+### FR-08 · Publicar, editar y dar de baja
+**A cargo:** Leandro · 25/11 al 26/11 · sub-tarjetas #154, #155 y #156 · PR #157, #158 y #159
+
+- **Publicar:** el formulario con validaciones en las dos capas, las fotos obligatorias y la confirmación "en revisión".
+- **Mis publicaciones:** el listado propio con sus estados, marcar adoptada y dar de baja con confirmación.
+- **Editar:** el mismo formulario precargado y la gestión de las fotos del carrusel.
+
+**Decisiones:**
+- Publicar es una página propia (`/adopciones/publicar`) y no un modal, para reutilizar el formulario al editar.
+- "Mis publicaciones" no existe en el maquetado: se diseñó con su sistema de diseño y sus piezas compartidas.
+
+**Problemas:** guardar el formulario de edición sin cambiar nada mandaba la mascota a revisión; se corrigió en el back (ver BF-01) y el front avisa "No hiciste cambios".
+
+### FR-09 · Cuestionario de adopción y respuesta
+**A cargo:** Franco · 24/11 · sub-tarjetas #141, #142 y #143 · PR #144, #147 y #148
+
+- **Un cuestionario más completo** que el del maquetado, armado a partir de formularios de refugios y guías de adopción responsable: vivienda (propia o alquilada, y si el alquiler permite mascotas), quiénes viven, experiencia, horas solo, quién lo cuida en viajes, qué haría si no puede seguir, y compromisos de castración, seguimiento y veracidad.
+- **La página de respuesta** (`/solicitudes/[id]`), que se actualiza sola: en revisión, aprobada (con el contacto y, si es un refugio, su dirección pública) o rechazada (con el motivo).
+- **El cuestionario en la ficha**, en 4 pasos, validado paso a paso.
+
+**Decisiones:**
+- Se publicó en Discussions (#146) qué cambia en el cuestionario y al aprobar, antes de aplicarlo.
+- Los mensajes de error del front son los mismos que los del back.
+- Los botones verdes usan un tono más oscuro que el maquetado para cumplir el contraste de accesibilidad.
+
+**Problemas:** la regla del alquiler depende de otra respuesta y la validación no la mostraba si había otros errores; ahora sale junto con los demás.
+
+### FR-10 · Panel de Staff
+**A cargo:** Franco · 24/11 · sub-tarjetas #149 y #150 · PR #152 y #153
+
+- La página `/panel-staff`, solo para Staff y Admin, con la pestaña de solicitudes de adopción (aprobar o desaprobar con motivo).
+- La pestaña de publicaciones en revisión, con la ficha de gestión de cada mascota, aprobar, rechazar y validar el caso urgente.
+
+**Decisiones:** un **panel único** para Staff y Admin, con pestañas según el rol, en lugar de paneles separados (publicado en Discussions, #151). La cola se armó con piezas compartidas para que las próximas pestañas (alertas, comentarios, productos) la reutilicen.
+
+### Adelantos de próximas versiones
+
+**DB-02a · Fotos reales en los datos de prueba** · Franco · 26/11 · PR #163
+- Los rectángulos de un color se reemplazaron por fotos reales libres de derechos, guardadas en el repositorio para que los datos de prueba anden sin internet (decisión del grupo en Discussions, #136).
+- Los datos de prueba se pueden volver a cargar sin duplicar y sin pisar lo que se cambió desde la app.
+
+**BK-15 · Administración de usuarios** · Leandro · 27/11 · sub-tarjetas #164, #168 y #169 · PR #170, #171 y #172
+- Cambiar el rol y desactivar o reactivar cuentas desde el panel de Django y desde una API solo para Admin, con historial y sin que un Admin pueda dejar el sistema sin administradores.
+- El contenido de una cuenta desactivada deja de mostrarse en el catálogo, los favoritos y las colas de revisión, sin borrar ni modificar datos.
+- En la revisión apareció que el formulario de contraseña de Django 5.1 permitía desactivar el ingreso de una cuenta sin pasar por la baja lógica; se quitó esa opción.
+
+**CR-04 · Publicación en línea** · Franco · 27/11 · sub-tarjetas #176, #177 y #178 · PR #179, #180 y #183
+- **Back listo para producción:** servidor de producción, estilos del admin y de Swagger, PostgreSQL y protecciones de HTTPS, con una imagen de Docker propia.
+- **Fotos en Cloudinary:** el servidor gratis borra sus archivos en cada reinicio, así que las fotos se guardan aparte.
+- **Publicación:** el back y la base en Render, el front en Vercel, los dos desde `main`. Antes se probó la app de punta a punta con cada rol.
+- **Decisión:** publicar solo versiones cerradas; por eso se sacó la v0.2 antes de publicar.
+
+**BF-01 · Correcciones** · Franco · PR #122, #127, #160 y #166
+- Las fotos subidas no se veían en desarrollo: faltaba servirlas desde Django.
+- Un test de la ficha fallaba solo en máquinas lentas: esperaba el título antes de que se actualizara.
+- Una edición sin cambios ya no manda la mascota a revisión: el back compara con lo guardado.
+- La casilla de seguimiento del cuestionario nombra a quien publicó.
+
+### Cierre de la versión
+**A cargo:** Franco · 27/11 · tarjeta GE-01 (#67) · PR #181 y #182
+
+- Pasamos `develop` a `main`, publicamos la [Release v0.2](https://github.com/fbressan-itec/callejeros_app/releases/tag/v0.2) y cerramos el hito.
+- Reorganizamos el README como portada del proyecto y pasamos la documentación técnica a `docs/` (PR #184).

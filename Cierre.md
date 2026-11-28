@@ -16,7 +16,7 @@ Callejeros funciona de punta a punta, pero algunas partes están **maquetadas**:
 | "Consultar por WhatsApp" en la tienda no abre el chat. | Contacto directo con quien publicó el producto. |
 | El apadrinamiento registra el compromiso, sin cobrar. | Pagos reales con Mercado Pago. |
 | Los avisos llegan solo dentro de la app. | Avisos por email. |
-| Corre en la compu de cada uno. | Publicarla en internet para que la use la comunidad de Río Cuarto. |
+| Publicada en servicios gratuitos: el back se apaga sin uso y la base vence a los 30 días. | Un servidor y una base permanentes, con dominio propio, para que la use la comunidad de Río Cuarto. |
 
 ## Agradecimientos
 
